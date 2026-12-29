@@ -7,3 +7,4 @@ select
     list_price
 from 
        {{ source('local_bike', 'products') }}    
+       
