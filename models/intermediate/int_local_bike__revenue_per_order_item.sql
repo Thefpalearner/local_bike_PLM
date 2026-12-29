@@ -16,7 +16,7 @@ select
     c.category_name,
     oi.quantity,
     v.order_status_description,
-    v.store_id,
+    s.store_name,
     v.order_date,
     v.shipped_date,
     oi.gross_amount,
@@ -24,9 +24,12 @@ select
 from {{ ref('stg_local_bike__order_items') }} as oi 
 inner join validated_orders as v 
 on v.order_id = oi.order_id
+inner join {{ ref('stg_local_bike__stores') }} as s
+on v.store_id = s.store_id
 inner join {{ ref('stg_local_bike__products') }} as p
 on p.product_id = oi.product_id
 inner join {{ ref('stg_local_bike__categories') }} as c
 on p.category_id = c.category_id
+
 
 

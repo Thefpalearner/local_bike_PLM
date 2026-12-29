@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_local_bike__revenue_per_order_item
+    description: "One record per order item of a validated order. Booked revenue: pending, processing and completed orders are kept, rejected orders are excluded."
+    columns:
+      - name: order_item_id
+        description: "Primary key, unique identifier for each order item"
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name
+        description: "Name of the product category"
+        data_tests:
+          - not_null
+      - name: store_name
+        description: "Name of the store where the order was placed"
+        data_tests:
+          - not_null
+      - name: order_status_description
+        description: "Order status label. Rejected orders are excluded from this model."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pending', 'processing', 'completed']
+      - name: order_date
+        description: "Date the order was placed, used to date booked revenue"
+      - name: shipped_date
+        description: "Date the order was shipped, used to date accounting revenue. Null when the order has not been shipped."
+      - name: gross_amount
+        description: "Quantity x list price, before discount, in USD"
+      - name: net_amount
+        description: "Quantity x list price, after discount, in USD"
