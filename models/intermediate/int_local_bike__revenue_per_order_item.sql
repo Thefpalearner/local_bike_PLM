@@ -12,7 +12,7 @@ with validated_orders as (
 select
     oi.order_id,
     oi.order_item_id,
-    oi.product_id,
+    p.product_name,
     c.category_name,
     oi.quantity,
     v.order_status_description,
