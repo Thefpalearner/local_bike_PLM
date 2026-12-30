@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: mrt_monthly_revenue
+    description: "One record per month, order status, store and category. Booked revenue at order date, rejected orders excluded. Feeds the revenue, discount rate and sales trend visuals."
+    columns:
+      - name: revenue_month
+        description: "First day of the month the order was placed"
+        data_tests:
+          - not_null
+      - name: order_status_description
+        description: "Order status label: pending, processing or completed. Pending and processing orders are not shipped yet."
+        data_tests:
+          - not_null
+      - name: store_name
+        description: "Name of the store where the order was placed"
+        data_tests:
+          - not_null
+      - name: category_name
+        description: "Name of the product category"
+        data_tests:
+          - not_null
+      - name: total_quantity
+        description: "Number of units ordered"
+      - name: total_gross_revenue
+        description: "Revenue before discount, in USD"
+      - name: total_net_revenue
+        description: "Booked revenue after discount, in USD. Discount rate = 1 - total_net_revenue / total_gross_revenue, computed in Power BI."
+
+  - name: mrt_order_rejections
+    description: "One record per month and store. Counts all orders, rejected orders included. Feeds the rejection rate."
+    columns:
+      - name: order_month
+        description: "First day of the month the order was placed"
+        data_tests:
+          - not_null
+      - name: store_name
+        description: "Name of the store where the order was placed"
+        data_tests:
+          - not_null
+      - name: total_orders
+        description: "Number of orders, all statuses included"
+      - name: rejected_orders
+        description: "Number of rejected orders. Rejection rate = rejected_orders / total_orders, computed in Power BI."
+
+  - name: mrt_inventory_coverage
+    description: "One record per store and category. Compares the undated stock snapshot with the units sold over the last 12 months of sales. Feeds the stock cover visuals."
+    columns:
+      - name: store_name
+        description: "Name of the store holding the stock"
+        data_tests:
+          - not_null
+      - name: category_name
+        description: "Name of the product category"
+        data_tests:
+          - not_null
+      - name: stock_quantity
+        description: "Units in stock. The snapshot has no date and is assumed to match the end of the sales data."
+        data_tests:
+          - not_null
+      - name: quantity_sold_ltm
+        description: "Units ordered over the last 12 months, rejected orders excluded. Stock cover in months = stock_quantity / (quantity_sold_ltm / 12), computed in Power BI."
