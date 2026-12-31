@@ -62,12 +62,12 @@ If I had to keep three actions: bet on road bikes, move stock to Baldwin, stop r
 I also chose to aggregate `mrt_monthly_revenue` by month. The dbt docs would rather keep the detail and let the BI tool do the sums. I preferred to keep this step in dbt, where it is tested.
 
 
-## Dashboard
+## Main findings 
 
 
-- FY17 revenue is up 41%, and more than half comes from mix: customers bought more expensive categories.
+- FY17 revenue is up 41%, entirely thanks to Road Bikes: no sales in FY16, $1.0M in FY17. Without them, revenue is down 1%.
 - Rowlett holds 170 months of stock, against 24 in Baldwin.
 - April 2018 is not confirmed growth: $818k booked, nothing shipped yet
 
-- The Power BI report breaks down FY17 growth into **price, volume and mix effects**, a classic analysis in my job, FP&A. 
+- The Power BI report breaks down FY17 growth into price, volume and mix effects, a classic analysis in my job, FP&A. 
 - Mix explains 55% of the increase, volume 40% and price 5%. It is measured by category, so the price effect also contains discounts and model changes. 
