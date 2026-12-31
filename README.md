@@ -70,4 +70,8 @@ I also chose to aggregate `mrt_monthly_revenue` by month. The dbt docs would rat
 - April 2018 is not confirmed growth: $818k booked, nothing shipped yet
 
 - The Power BI report breaks down FY17 growth into price, volume and mix effects, a classic analysis in my job, FP&A. 
-- Mix explains 55% of the increase, volume 40% and price 5%. It is measured by category, so the price effect also contains discounts and model changes. 
+- Mix explains 55% of the increase, volume 40% and price 5%. It is measured by category, so the price effect also contains discounts and model changes.
+
+[local_bike_dashboard.pdf](https://github.com/user-attachments/files/37058101/local_bike_dashboard.pdf)
+
+
